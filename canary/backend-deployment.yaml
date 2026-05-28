@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-canary
+  namespace: default
+  labels:
+    app: backend
+    version: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+      version: canary
+  template:
+    metadata:
+      labels:
+        app: backend
+        version: canary
+    spec:
+      containers:
+      - name: backend
+        image: ghcr.io/marcuwynu23/express-typescript-sample:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: VERSION
+          value: "canary"
+        - name: APP_COLOR
+          value: "gold"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
