@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-stable
+  namespace: default
+  labels:
+    app: frontend
+    version: stable
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontend
+      version: stable
+  template:
+    metadata:
+      labels:
+        app: frontend
+        version: stable
+    spec:
+      containers:
+      - name: frontend
+        image: ghcr.io/marcuwynu23/vite-app-sample:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: VERSION
+          value: "stable"
+        - name: APP_COLOR
+          value: "blue"
+        - name: VITE_API_URL
+          value: "http://backend-active-service:3000"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi

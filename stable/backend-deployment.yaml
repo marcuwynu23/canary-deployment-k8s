@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-stable
+  namespace: default
+  labels:
+    app: backend
+    version: stable
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend
+      version: stable
+  template:
+    metadata:
+      labels:
+        app: backend
+        version: stable
+    spec:
+      containers:
+      - name: backend
+        image: ghcr.io/marcuwynu23/express-typescript-sample:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: VERSION
+          value: "stable"
+        - name: APP_COLOR
+          value: "blue"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
